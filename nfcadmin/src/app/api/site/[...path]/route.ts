@@ -22,6 +22,8 @@ const routeMethods: { pattern: RegExp; methods: readonly string[] }[] = [
   { pattern: /^\/standings$/, methods: ['GET'] },
   { pattern: /^\/seasons$/, methods: ['GET', 'POST'] },
   { pattern: /^\/club-overview$/, methods: ['GET'] },
+  { pattern: /^\/users$/, methods: ['GET', 'POST'] },
+  { pattern: /^\/users\/[^/]+$/, methods: ['PATCH', 'DELETE'] },
 ];
 
 async function proxy(request: NextRequest, context: Context) {
@@ -59,6 +61,7 @@ async function proxy(request: NextRequest, context: Context) {
       body: request.method === 'GET' || request.method === 'HEAD' ? undefined : await request.arrayBuffer(),
       cache: 'no-store',
       redirect: 'manual',
+      signal: AbortSignal.timeout(15_000),
     });
     if (upstream.status >= 300 && upstream.status < 400) {
       return NextResponse.json({ message: 'Redirection inattendue de l’API nfcwebsite.' }, { status: 502 });

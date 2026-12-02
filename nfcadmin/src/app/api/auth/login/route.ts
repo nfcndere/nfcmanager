@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { SITE_TOKEN_COOKIE, getSiteApiUrl, SiteUser } from '@/lib/auth';
+import { SITE_TOKEN_COOKIE, SITE_REFRESH_COOKIE, getSiteApiUrl, SiteUser } from '@/lib/auth';
 
 export async function POST(request: NextRequest) {
   let body: unknown;
@@ -8,18 +8,30 @@ export async function POST(request: NextRequest) {
   } catch {
     return NextResponse.json({ message: 'Requête de connexion invalide.' }, { status: 400 });
   }
+  if (!body || typeof body !== 'object') {
+    return NextResponse.json({ message: 'Requête de connexion invalide.' }, { status: 400 });
+  }
+  const { email, password } = body as { email?: unknown; password?: unknown };
+  if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
+    return NextResponse.json({ message: 'E-mail et mot de passe requis.' }, { status: 400 });
+  }
+  if (email.length > 320 || password.length > 1024) {
+    return NextResponse.json({ message: 'Identifiants trop longs.' }, { status: 400 });
+  }
 
   try {
     const response = await fetch(`${getSiteApiUrl()}/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ email: email.trim(), password }),
       cache: 'no-store',
       redirect: 'manual',
+      signal: AbortSignal.timeout(10_000),
     });
     const result = (await response.json()) as {
       message?: string;
       token?: string;
+      refreshToken?: string;
       user?: SiteUser;
     };
 
@@ -42,6 +54,15 @@ export async function POST(request: NextRequest) {
       path: '/',
       maxAge: 15 * 60,
     });
+    if (result.refreshToken) {
+      output.cookies.set(SITE_REFRESH_COOKIE, result.refreshToken, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        path: '/',
+        maxAge: 7 * 24 * 60 * 60,
+      });
+    }
     return output;
   } catch (error) {
     console.error('Impossible de joindre l’API d’authentification nfcwebsite:', error);

@@ -14,6 +14,8 @@ export function AppShell({ user, children }: { user: SiteUser; children: React.R
             <Link href="/classement">Classement</Link>
             <Link href="/effectif">Effectif</Link>
             <Link href="/actualites">Actualités</Link>
+            {user.role === 'ADMIN' && <Link href="/utilisateurs">Utilisateurs</Link>}
+            <Link href="/compte">Mon compte</Link>
             <span className="hidden text-emerald-100 sm:inline">{user.name} · {user.role}</span>
             <SignOutButton />
           </nav>

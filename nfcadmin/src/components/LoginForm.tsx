@@ -19,9 +19,9 @@ export function LoginForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: form.get('email'), password: form.get('password') }),
       });
-      let result: { message?: string } = {};
+      let result: { message?: string; user?: { mustChangePassword?: boolean } } = {};
       try {
-        result = (await response.json()) as { message?: string };
+        result = (await response.json()) as { message?: string; user?: { mustChangePassword?: boolean } };
       } catch {
         if (!response.ok) setMessage(`Connexion impossible (${response.status}).`);
         else setMessage('Réponse de connexion invalide.');
@@ -31,7 +31,7 @@ export function LoginForm() {
         setMessage(result.message ?? 'Connexion impossible.');
         return;
       }
-      router.replace('/dashboard');
+      router.replace(result.user?.mustChangePassword ? '/compte' : '/dashboard');
       router.refresh();
     } catch {
       setMessage('Connexion impossible. Vérifiez votre réseau puis réessayez.');

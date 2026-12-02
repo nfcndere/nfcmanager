@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { formatDoualaDate } from '@/lib/dates';
 
 type AdminMatch = {
   id: string;
@@ -120,7 +121,7 @@ export function MatchManagement({ matches, canWrite }: { matches: AdminMatch[]; 
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="text-lg font-bold">{match.homeTeam} – {match.awayTeam}</h2>
-                <p className="text-sm text-gray-600">{new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Douala' }).format(new Date(match.date))}{match.stadium ? ` · ${match.stadium}` : ''}</p>
+                <p className="text-sm text-gray-600">{formatDoualaDate(match.date)}{match.stadium ? ` · ${match.stadium}` : ''}</p>
               </div>
               {canWrite && <button className="rounded border border-red-300 px-3 py-2 text-sm text-red-800" onClick={() => remove(match)}>Supprimer</button>}
             </div>

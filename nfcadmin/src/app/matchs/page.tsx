@@ -3,6 +3,7 @@ import { AppShell } from '@/components/AppShell';
 import { MatchManagement } from '@/components/MatchManagement';
 import { getSession } from '@/lib/auth';
 import { getSiteData } from '@/lib/site-api';
+import { formatDoualaDate } from '@/lib/dates';
 
 type MatchRecord = {
   id: string;

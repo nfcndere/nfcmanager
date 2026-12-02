@@ -14,6 +14,8 @@ test('the API proxy targets the configured site and forwards existing endpoint m
   assert.ok(source.includes("{ pattern: /^\\/matches\\/[^/]+$/,"));
   assert.ok(source.includes("{ pattern: /^\\/players\\/[^/]+$/,"));
   assert.ok(source.includes("{ pattern: /^\\/articles\\/[^/]+$/,"));
+  assert.ok(source.includes("{ pattern: /^\\/users$/,"));
+  assert.ok(source.includes("{ pattern: /^\\/users\\/[^/]+$/,"));
   assert.doesNotMatch(source, /@prisma\/client|PrismaClient/);
 });
 

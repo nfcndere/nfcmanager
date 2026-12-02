@@ -2,12 +2,14 @@ import 'server-only';
 import { cookies } from 'next/headers';
 
 export const SITE_TOKEN_COOKIE = 'nfcwebsite_access_token';
+export const SITE_REFRESH_COOKIE = 'nfcwebsite_refresh_token';
 
 export type SiteUser = {
   id: string;
   name: string;
   email: string;
   role: 'ADMIN' | 'EDITOR';
+  mustChangePassword?: boolean;
 };
 
 export function getSiteApiUrl() {
@@ -34,6 +36,7 @@ export async function getSession(): Promise<SiteUser | null> {
   const response = await fetch(`${getSiteApiUrl()}/api/auth/me`, {
     headers: { Authorization: `Bearer ${token}` },
     cache: 'no-store',
+    signal: AbortSignal.timeout(10_000),
   });
   if (response.status === 401) return null;
   if (!response.ok) throw new Error(`Vérification de session impossible (${response.status}).`);

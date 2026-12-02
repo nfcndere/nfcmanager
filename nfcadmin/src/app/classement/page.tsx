@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import { AppShell } from '@/components/AppShell';
 import { getSession } from '@/lib/auth';
 import { getSiteData } from '@/lib/site-api';
+import { formatDoualaDate } from '@/lib/dates';
 
 type StandingResponse = {
   season: { id: string; label: string } | null;
@@ -60,7 +61,7 @@ export default async function StandingPage() {
             ))}
           </dl>
           <p className="mt-5">Forme récente : <strong>{standing.form ?? 'Non renseignée'}</strong></p>
-          <p className="mt-2 text-sm text-gray-500">Mis à jour le {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Douala' }).format(new Date(standing.updatedAt))}</p>
+          <p className="mt-2 text-sm text-gray-500">Mis à jour le {formatDoualaDate(standing.updatedAt)}</p>
           <p className="mt-5 rounded-lg bg-amber-50 p-4 text-sm text-amber-950">Le site n’expose pas d’API pour modifier ou historiser ce classement. Cette vue est en lecture seule.</p>
         </section>
       ) : !error ? <p className="mt-5 rounded-xl bg-white p-5 text-gray-600">L’API du site ne dispose pas d’un classement NFC pour le moment.</p> : null}

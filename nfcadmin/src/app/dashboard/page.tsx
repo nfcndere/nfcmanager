@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import { AppShell } from '@/components/AppShell';
 import { getSession } from '@/lib/auth';
 import { getSiteData } from '@/lib/site-api';
+import { formatDoualaDate } from '@/lib/dates';
 
 type Match = {
   id: string;
@@ -28,10 +29,7 @@ type Overview = {
   liveMatch: Match | null;
 };
 
-const doualaDate = (date: string | null | undefined) =>
-  date
-    ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Douala' }).format(new Date(date))
-    : 'Non renseigné';
+const doualaDate = formatDoualaDate;
 
 async function load<T>(path: string) {
   try {
