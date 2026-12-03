@@ -29,23 +29,18 @@ declare module 'next/headers' {
 }
 
 declare module 'next/server' {
-  export class NextRequest {
+  export class NextRequest extends Request {
     constructor(input: RequestInfo | URL, init?: RequestInit);
-    method: string;
-    headers: Headers;
     cookies: { get(name: string): { value: string } | undefined };
     nextUrl: URL;
-    arrayBuffer(): Promise<ArrayBuffer>;
-    json(): Promise<any>;
   }
 
-  export class NextResponse {
+  export class NextResponse extends Response {
     static json(body: unknown, init?: { status?: number; headers?: HeadersInit }): NextResponse;
     static next(init?: ResponseInit): NextResponse;
     static redirect(url: string | URL, init?: number | ResponseInit): NextResponse;
     constructor(body?: BodyInit | null, init?: ResponseInit);
     cookies: { set(name: string, value: string, options?: Record<string, unknown>): void };
-    headers: Headers;
   }
 
   export type RequestInitWithBody = RequestInit & { body?: BodyInit | null };
