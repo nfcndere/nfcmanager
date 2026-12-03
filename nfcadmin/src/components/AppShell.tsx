@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { SiteUser } from '@/lib/auth';
 import { SignOutButton } from '@/components/SignOutButton';
 
+
 export function AppShell({ user, children }: { user: SiteUser; children: React.ReactNode }) {
   return (
     <div className="min-h-screen">
@@ -11,6 +12,7 @@ export function AppShell({ user, children }: { user: SiteUser; children: React.R
           <nav className="flex flex-wrap items-center gap-3 text-sm">
             <Link href="/dashboard">Tableau de bord</Link>
             <Link href="/matchs">Matchs</Link>
+            
             <Link href="/classement">Classement</Link>
             <Link href="/effectif">Effectif</Link>
             <Link href="/actualites">Actualités</Link>
